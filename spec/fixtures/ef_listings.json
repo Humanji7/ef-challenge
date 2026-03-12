@@ -1,0 +1,39 @@
+{
+  "data": {
+    "listings": [
+      {
+        "id": "test-uuid-001",
+        "listing_number": 90001,
+        "public_title": "Test SaaS Business",
+        "listing_price": 500000,
+        "listing_status": "For Sale",
+        "summary": "A profitable SaaS business in the productivity niche.",
+        "country": "US",
+        "average_monthly_net_profit": 15000,
+        "average_monthly_gross_revenue": 25000
+      },
+      {
+        "id": "test-uuid-002",
+        "listing_number": 90002,
+        "public_title": "Test eCommerce Store",
+        "listing_price": 250000,
+        "listing_status": "Sold",
+        "summary": "An eCommerce store selling home goods.",
+        "country": "UK",
+        "average_monthly_net_profit": 8000,
+        "average_monthly_gross_revenue": 20000
+      },
+      {
+        "id": "test-uuid-003",
+        "listing_number": 90003,
+        "public_title": "Test Content Site",
+        "listing_price": 100000,
+        "listing_status": "For Sale",
+        "summary": "A content site monetized with display ads.",
+        "country": "US",
+        "average_monthly_net_profit": 3000,
+        "average_monthly_gross_revenue": 4000
+      }
+    ]
+  }
+}
