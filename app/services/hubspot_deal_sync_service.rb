@@ -38,7 +38,7 @@ class HubspotDealSyncService
     result = @hubspot.create_deal(properties)
     listing.update!(hubspot_deal_id: result.id)
     Rails.logger.info "Created deal for #{deal_name} (#{result.id})"
-  rescue => e
-    Rails.logger.error "Failed to sync #{deal_name}: #{e.message}"
+  rescue Hubspot::Crm::Deals::ApiError => e
+    Rails.logger.error "HubSpot API error syncing #{deal_name}: #{e.message}"
   end
 end
