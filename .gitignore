@@ -30,15 +30,8 @@
 !/tmp/storage/.keep
 
 /public/assets
+/.DS_Store
 
 # Ignore credentials and key files.
 /config/*.key
 /config/credentials.yml.enc
-
-# Trash
-/TRASH/
-TRASH-FILES.md
-CLAUDE.md
-HANDOFF.md
-INTERVIEW-CHEATSHEET.md
-

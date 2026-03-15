@@ -17,7 +17,7 @@ class HubspotDealSyncService
   private
 
   def sync_listing(listing)
-    deal_name = "Listing ##{listing.listing_number}"
+    deal_name = "Listing #{listing.listing_number}"
 
     # Check if deal already exists in HubSpot (fallback dedup)
     existing = @hubspot.search_deal_by_name(deal_name)

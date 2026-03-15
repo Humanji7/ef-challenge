@@ -46,7 +46,7 @@ RSpec.describe HubspotDealSyncService do
 
     expect(mock_hubspot).to have_received(:create_deal).once
     expect(mock_hubspot).to have_received(:create_deal).with(hash_including(
-      "dealname" => "Listing #90001",
+      "dealname" => "Listing 90001",
       "amount" => "500000.0",
       "description" => "A test listing"
     ))
@@ -55,10 +55,10 @@ RSpec.describe HubspotDealSyncService do
   end
 
   it "does not create a duplicate if deal already exists in HubSpot" do
-    existing_deal = OpenStruct.new(id: "found-deal-789", properties: { "dealname" => "Listing #90001" })
+    existing_deal = OpenStruct.new(id: "found-deal-789", properties: { "dealname" => "Listing 90001" })
 
     allow(mock_hubspot).to receive(:search_deal_by_name)
-      .with("Listing #90001")
+      .with("Listing 90001")
       .and_return(existing_deal)
     allow(mock_hubspot).to receive(:create_deal)
 
