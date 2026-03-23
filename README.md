@@ -3,7 +3,7 @@
 Rails app that syncs the current Empire Flippers marketplace inventory into PostgreSQL,
 creates HubSpot deals, and exports the same listing data to Google Sheets once per day.
 
-See [docs/sync-contract.md](/Users/admin/projects/ empireflippers/ef_challenge/docs/sync-contract.md) for the durable business rules, invariants, and debugging checklist that this sync must preserve.
+See [docs/sync-contract.md](docs/sync-contract.md) for the durable business rules, invariants, and debugging checklist that this sync must preserve.
 
 ## Challenge Breakdown
 
