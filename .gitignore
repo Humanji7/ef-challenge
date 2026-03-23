@@ -35,3 +35,4 @@
 # Ignore credentials and key files.
 /config/*.key
 /config/credentials.yml.enc
+/config/google*.json

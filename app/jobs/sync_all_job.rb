@@ -6,6 +6,7 @@ class SyncAllJob
 
     ListingsImportService.new.call
     HubspotDealSyncService.new.call
+    GoogleSheetExportService.new.call
 
     Rails.logger.info "=== Full sync complete ==="
   end

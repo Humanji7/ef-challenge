@@ -13,6 +13,10 @@ gem "sidekiq-scheduler"
 # HubSpot API
 gem "hubspot-api-client"
 
+# Google Sheets API
+gem "google-apis-sheets_v4"
+gem "googleauth"
+
 # ENV management
 gem "dotenv-rails"
 

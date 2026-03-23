@@ -10,9 +10,19 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_12_072310) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_23_193932) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "google_sheet_exports", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.datetime "last_exported_at"
+    t.text "refresh_token"
+    t.string "spreadsheet_id"
+    t.string "spreadsheet_url"
+    t.datetime "updated_at", null: false
+    t.index ["spreadsheet_id"], name: "index_google_sheet_exports_on_spreadsheet_id", unique: true
+  end
 
   create_table "listings", force: :cascade do |t|
     t.decimal "average_monthly_gross_revenue", precision: 15, scale: 2
