@@ -1,0 +1,121 @@
+<% content_for :title, "Empire Flippers Listings" %>
+
+<main class="dashboard">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Empire Flippers Import Monitor</p>
+      <h1>Current For Sale inventory in Postgres</h1>
+      <p class="lede">
+        This page reads directly from the local <code>listings</code> table, which is now treated as a
+        snapshot of the current public Empire Flippers inventory. Each sync imports only
+        <code>listing_status=For Sale</code> listings and removes rows that are no longer in the live API snapshot.
+      </p>
+    </div>
+    <div class="hero-meta">
+      <span>Last DB update</span>
+      <strong><%= @recently_updated_at ? l(@recently_updated_at, format: :long) : "No listings imported yet" %></strong>
+      <span class="meta-label">Google Sheet</span>
+      <% if @google_sheet_export.spreadsheet_url.present? %>
+        <a class="meta-link" href="<%= @google_sheet_export.spreadsheet_url %>" target="_blank" rel="noreferrer">
+          Open export sheet
+        </a>
+      <% else %>
+        <strong>Not created yet</strong>
+      <% end %>
+    </div>
+  </section>
+
+  <section class="requirements-panel">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Challenge Scope</p>
+        <h2>What the app is expected to do</h2>
+      </div>
+      <p class="hint">The Google Sheet should mirror the same current inventory snapshot used for HubSpot.</p>
+    </div>
+
+    <div class="requirement-grid">
+      <article class="requirement-card">
+        <h3>1. Current listings only</h3>
+        <p>Import the live Empire Flippers marketplace inventory that is currently <code>For Sale</code>.</p>
+      </article>
+      <article class="requirement-card">
+        <h3>2. Reuse one sheet</h3>
+        <p>Create a Google Sheet once, store its reference, and keep exporting into that same sheet.</p>
+      </article>
+      <article class="requirement-card">
+        <h3>3. Replace sheet contents</h3>
+        <p>On every run, clear the sheet, write the header row, then write one row per listing.</p>
+      </article>
+      <article class="requirement-card">
+        <h3>4. Keep systems aligned</h3>
+        <p>The Postgres snapshot, HubSpot sync, and Google Sheet should all represent the same current inventory.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="stats">
+    <article class="stat-card">
+      <span>Current For Sale listings</span>
+      <strong><%= number_with_delimiter(@current_listings_count) %></strong>
+    </article>
+    <article class="stat-card">
+      <span>HubSpot deals linked</span>
+      <strong><%= number_with_delimiter(@with_deal_count) %></strong>
+    </article>
+    <article class="stat-card">
+      <span>Pending HubSpot sync</span>
+      <strong><%= number_with_delimiter(@without_deal_count) %></strong>
+    </article>
+    <article class="stat-card">
+      <span>Google Sheet rows expected</span>
+      <strong><%= number_with_delimiter(@current_listings_count) %></strong>
+    </article>
+  </section>
+
+  <section class="table-section">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Recent records</p>
+        <h2>Latest 100 current listings in the database</h2>
+      </div>
+      <p class="hint">Sorted by <code>updated_at</code> descending.</p>
+    </div>
+
+    <div class="table-shell">
+      <table>
+        <thead>
+          <tr>
+            <th>Listing #</th>
+            <th>Status</th>
+            <th>Price</th>
+            <th>Country</th>
+            <th>HubSpot</th>
+            <th>Title</th>
+            <th>Updated</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @listings.each do |listing| %>
+            <tr>
+              <td><strong><%= listing.listing_number %></strong></td>
+              <td>
+                <span class="status-pill <%= listing.listing_status.to_s.parameterize %>">
+                  <%= listing.listing_status.presence || "Unknown" %>
+                </span>
+              </td>
+              <td><%= listing.listing_price ? number_to_currency(listing.listing_price, precision: 0) : "N/A" %></td>
+              <td><%= listing.country.presence || "N/A" %></td>
+              <td><%= listing.hubspot_deal_id.present? ? "Synced" : "Pending" %></td>
+              <td class="title-cell">
+                <div><%= listing.public_title.presence || "Untitled listing" %></div>
+                <small><%= truncate(listing.summary.to_s, length: 120) %></small>
+              </td>
+              <td><%= l(listing.updated_at, format: :short) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>

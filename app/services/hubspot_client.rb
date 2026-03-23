@@ -9,6 +9,10 @@ class HubspotClient
     )
   end
 
+  def archive_deal(deal_id)
+    @client.crm.deals.basic_api.archive(deal_id)
+  end
+
   def search_deal_by_name(deal_name)
     request = {
       filter_groups: [

@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  root "listings#index"
   get "google/oauth/start", to: "google_oauth#start"
   get "google/oauth/callback", to: "google_oauth#callback"
 
